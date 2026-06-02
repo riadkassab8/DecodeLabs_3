@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse Studio | Interactive Website</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="brand" href="#">Pulse Studio</a>
+      <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-menu" id="primary-menu">
+        <a href="#services">Services</a>
+        <a href="#updates">Updates</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle theme">Light</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow" id="welcome-message">Welcome back.</p>
+          <h1>Interactive frontend experiences that feel clear, responsive, and alive.</h1>
+          <p class="lead">This project combines responsive layout, persistent theme settings, dynamic content, validation, modal feedback, and smooth JavaScript interactions.</p>
+          <div class="hero-actions">
+            <button class="button primary feedback-button" type="button" data-feedback="Thanks for starting. Your workspace is ready.">Get started</button>
+            <button class="button secondary modal-open" type="button">Open modal</button>
+          </div>
+          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        </div>
+        <div class="status-panel">
+          <div>
+            <span id="project-count">3</span>
+            <small>Active projects</small>
+          </div>
+          <div>
+            <span id="interaction-count">0</span>
+            <small>Interactions this visit</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Services</p>
+          <h2>Interactive pieces with clean DOM logic.</h2>
+        </div>
+        <div class="cards">
+          <article>
+            <h3>Responsive Menus</h3>
+            <p>Navigation adapts between mobile hamburger controls and desktop links.</p>
+            <button class="text-button feedback-button" type="button" data-feedback="Navigation interaction checked.">Test action</button>
+          </article>
+          <article>
+            <h3>Persistent Themes</h3>
+            <p>The selected dark or light mode is stored locally and restored after refresh.</p>
+            <button class="text-button feedback-button" type="button" data-feedback="Theme state is handled with localStorage.">Test action</button>
+          </article>
+          <article>
+            <h3>Dynamic Feedback</h3>
+            <p>Buttons, forms, and content updates respond instantly to user actions.</p>
+            <button class="text-button feedback-button" type="button" data-feedback="Dynamic feedback is working.">Test action</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="updates">
+      <div class="container updates-layout">
+        <div>
+          <p class="eyebrow">Dynamic updates</p>
+          <h2>Update page content without reloading.</h2>
+          <p class="muted">Use the controls to change the featured sprint note and active project total.</p>
+          <div class="control-row">
+            <button class="button secondary" type="button" id="change-update">Change update</button>
+            <button class="button secondary" type="button" id="add-project">Add project</button>
+          </div>
+        </div>
+        <article class="update-card">
+          <span>Current sprint</span>
+          <h3 id="dynamic-title">Accessibility polish</h3>
+          <p id="dynamic-copy">Improving keyboard states, form errors, and responsive spacing before release.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div>
+          <p class="eyebrow">FAQ</p>
+          <h2>Expandable section</h2>
+          <p class="muted">This section uses vanilla JavaScript to expand and collapse content with accessible state changes.</p>
+        </div>
+        <div class="accordion">
+          <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="accordion-panel">
+            What interactions are included?
+          </button>
+          <div class="accordion-panel" id="accordion-panel" hidden>
+            <p>Hamburger navigation, theme persistence, welcome text, button feedback, modal behavior, form validation, and dynamic content updates are all implemented with vanilla JavaScript.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container contact-layout">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Validated form with smooth feedback.</h2>
+          <p class="muted">Submit the form to see inline validation and a saved success message.</p>
+        </div>
+        <form class="contact-form" id="contact-form" novalidate>
+          <label>
+            Name
+            <input type="text" id="name" name="name" autocomplete="name">
+            <span class="error" id="name-error"></span>
+          </label>
+          <label>
+            Email
+            <input type="email" id="email" name="email" autocomplete="email">
+            <span class="error" id="email-error"></span>
+          </label>
+          <label>
+            Message
+            <textarea id="message" name="message" rows="4"></textarea>
+            <span class="error" id="message-error"></span>
+          </label>
+          <button class="button primary" type="submit">Send message</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" aria-label="Close modal" data-close-modal>Close</button>
+      <p class="eyebrow">Modal popup</p>
+      <h2 id="modal-title">Professional interaction layer</h2>
+      <p class="muted">This modal traps visual focus, closes from the button, backdrop, or Escape key, and updates the interaction counter.</p>
+      <button class="button primary" type="button" data-close-modal>Done</button>
+    </section>
+  </div>
+</body>
+</html>
